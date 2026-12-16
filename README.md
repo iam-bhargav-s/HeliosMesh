@@ -1,4 +1,4 @@
-# HeliosMesh — Autonomous Urban Heatwave & AI-Grid Resilience Digital Twin
+# HeliosMesh - Autonomous Urban Heatwave & AI-Grid Resilience Digital Twin
 
 ![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?style=flat-square)
 ![Coverage](https://img.shields.io/badge/Coverage-98.1%25%20Lines%20%7C%2099.0%25%20Funcs-10b981?style=flat-square)
