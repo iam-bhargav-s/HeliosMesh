@@ -1,11 +1,7 @@
 # HeliosMesh - Autonomous Urban Heatwave & AI-Grid Resilience Digital Twin
 
-![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?style=flat-square)
-![Coverage](https://img.shields.io/badge/Coverage-98.1%25%20Lines%20%7C%2099.0%25%20Funcs-10b981?style=flat-square)
-![Tests](https://img.shields.io/badge/Tests-31%20Passing-10b981?style=flat-square)
-![ESLint](https://img.shields.io/badge/ESLint-0%20Warnings-00e5ff?style=flat-square)
+HeliosMesh is a full-stack TypeScript digital twin of an urban power grid under heatwave stress. It models transformer trips, indoor heat risk and rising AI compute load, then compares a passive emergency response with an optimizer that defers AI workloads, pre-cools buildings, draws on community batteries and EVs, and shields hospitals and senior wards from blackouts. Built with React and Express.
 
----
 
 ## 1. Problem Statement Alignment Matrix ("The Future We Need")
 
@@ -84,51 +80,7 @@ npm run check    # Runs typecheck, ESLint (--max-warnings 0), Prettier check & 9
 
 ---
 
-## 5. Folder Structure & Engineering Decisions
-
-```text
-src/
-├── engine/
-│   ├── constants.ts           # Centralized thermal, grid & dispatch constants (no magic numbers)
-│   ├── types.ts               # Strongly-typed socio-thermal & grid telemetry contracts
-│   ├── networkData.ts         # 4-substation, 5-tie-line, 8-ward urban topology dataset
-│   ├── scenarios.ts           # 4 curated 2029–2031 scenarios + O(1) pre-indexed ward maps
-│   ├── thermal.ts             # Stull psychrometric Tw, WBGT & 1R1C building thermodynamics
-│   ├── grid.ts                # Demand curves, transformer derating, tie-line & thermal guard
-│   ├── baselineDispatch.ts    # Passive legacy grid emergency dispatch & pro-rata shedding
-│   ├── optimizer.ts           # 4-layer AI deferral, pre-cooling, BESS, V2G & equity triage
-│   ├── gridTransfersStep.ts   # Tie-line transfers, FLISR rerouting & transformer trip physics
-│   ├── simulatorStep.ts       # Single-tick ward thermodynamic stepping & event emitter
-│   ├── simulatorHelpers.ts    # Run accumulators & counterfactual delta scoring
-│   ├── simulator.ts           # 96-tick counterfactual runner with bounded LRU cache
-│   ├── copilot.ts             # Pareto sensitivity sweep & Policy Advisor diagnostic engine
-│   └── report.ts              # Automated Markdown Resilience Brief generator
-├── server/
-│   ├── app.ts                 # Hardened Express API (compression, security headers, bounds clamping)
-│   └── index.ts               # 0.0.0.0 HTTP entrypoint (Cloud Run / Node ready)
-├── client/
-│   ├── App.tsx                # Accessible shell with React.lazy code-split views
-│   ├── apiClient.ts           # Abort-aware API client with lazy static-host fallback
-│   ├── hooks/
-│   │   └── useSimulation.ts   # Debounced simulation, playback & report export hook
-│   └── components/            # Memoized UI modules (CityTwinCanvas, TelemetryCharts, NodeInspector,
-│                              # CounterfactualLab, PolicyControls, PolicyCopilotCard, KpiStrip, etc.)
-tests/
-├── engine.test.ts             # Physics, SoC bounds, equity invariants, edge cases & LRU cache
-├── api.test.ts                # Express API, security headers, clamping & error handling
-├── client.test.ts             # API client & static-host lazy fallback integration
-└── components.test.tsx        # React Testing Library UI, keyboard & accessibility flow tests
-```
-
-### Engineering, Efficiency & Accessibility Highlights
-
-- **Efficiency (`98.1%` test coverage, LRU-cached, code-split):** Pre-indexed substation/ward lookup maps (`O(1)` inside ticks), `React.memo` across all display components, `React.lazy` route/tab chunking (`react`, `icons`, `simulator`, lazy views), `AbortController` request cancellation, Express `compression` + 1-year immutable asset caching, and `ResizeObserver`-backed 30fps canvas rendering.
-- **Code Quality (`ESLint 0 warnings`, `Prettier clean`):** Strict TypeScript (`noUnusedLocals`, `noUnusedParameters`), ESLint `strict` + `jsx-a11y` + `react-hooks`, `max-lines <= 300`, centralized `constants.ts`, custom hooks, and GitHub Actions CI ([ci.yml](.github/workflows/ci.yml)).
-- **Accessibility (`WCAG 2.1 AA`):** `<html lang="en">` + `<meta name="description">`, zero-JS semantic shell in `index.html`, `<header>` / `<nav>` / `<main>` / `<footer>`, single `<h1>` with ordered `<h2>`, `<label htmlFor>` on every control, `aria-live="polite"`, keyboard topology navigation (`ArrowLeft`/`ArrowRight`/`F`), `<details>` accessible data table under SVG charts, and `prefers-reduced-motion` support.
-
----
-
-## 6. API Reference
+## 5. API Reference
 
 | Endpoint         | Method | Description                                                           |
 | :--------------- | :----: | :-------------------------------------------------------------------- |
